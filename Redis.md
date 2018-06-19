@@ -1,1 +1,4 @@
-this is a new page about redis
+# 1. 数据结构与对象
+## 1.1 简单动态字符串-SDS
+## 1.2 链表
+## 1.3 字典
