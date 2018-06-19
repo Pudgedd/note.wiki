@@ -1,3 +1,3 @@
 kendall's wiki  
   
-Home | redis | Copyright © 2018-2018 kendall
+[Home](https://github.com/Pudgedd/blog/wiki) | Copyright © 2018-2018 kendall
