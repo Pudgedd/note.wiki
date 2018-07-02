@@ -231,7 +231,7 @@ fruit-price有序集合的所有数据都保存在一个跳跃表里面，其中
 #### 跳跃表的实现
 Redis的跳跃表由`redis.h/zskiplistNode`和`redis.h/zskiplist`两个结构定义，其中`zskiplistNode`结构用于表示跳跃表节点，而`zskiplist`结构则用于保存跳跃表节点的相关信息，比如结点的数量，指向表头节点和表位节点的指针等等。
 
-![一个跳跃表](https://img-blog.csdn.net/20160412161658898)
+![一个跳跃表](https://images2015.cnblogs.com/blog/878314/201701/878314-20170130211615120-320409943.png)
 
 上图展示了一个跳跃表示例，位于图片最左边的是`zskiplist`结构，该结构包含以下属性：
 
