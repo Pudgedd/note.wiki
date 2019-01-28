@@ -181,7 +181,14 @@ Redis的rehash时**渐进式**的，即不是一次性、集中式完成的，�
  4. 随着字典操作不断执行，最终某个时间上，ht[0]的所有键值对都会被rehash至`ht[1]`,`rehashidx`设为-1，代表rehash完成。
  5. rehash过程中，字典会同时使用两个哈希表，如`ht[0]`没找到，会继续去`ht[1]`找。而添加一律会被保存在`ht[1]`。
 
-总结：`set msg HelloWorld`这个命令执行以后，redis会在`dict->ht->dictht->table`中加入一个`dictEntry`，entry的位置由`dict`内置的hash算法(比如MurmurHash2)与大小掩码作与运算得出，这个`dictEntry`包含了`key-value`和`next`属性，key和value是redis的`SDS`简单动态字符串的抽象类。
+举例：`set msg HelloWorld`这个命令执行以后，redis会在`dict->ht->dictht->table`中加入一个`dictEntry`，entry的位置由`dict`内置的hash算法(比如MurmurHash2)与大小掩码作与运算得出，这个`dictEntry`包含了`key-value`和`next`属性，key和value是redis的`SDS`简单动态字符串的抽象类。
+
+#### 总结：
+- 字典被广泛用于实现Redis（远程字典服务）的各种功能，其中包括数据库和哈希键。
+- Redis中的字典使用哈希表作为底层实现，每个字典待优两个哈希表，一个平时使用，另一个仅在进行rehash时使用
+- Redis目前使用MurmurHash2算法计算键的哈希值
+- 哈希表使用链地址法来解决冲突，被分配到同一个索引上的多个键值对会连接成一个单向链表
+- 在对哈希表进行扩展或收缩操作时，程序需要将现有哈希表包含的所有键值对rehash到新哈希表里面，并且这个rehash过程不是一次性完完成的，而是伴随着每一次增删改查渐进式完成的
  
 ### 1.4 跳跃表
 跳跃表
