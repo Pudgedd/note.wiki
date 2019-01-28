@@ -181,7 +181,7 @@ Redis的rehash时**渐进式**的，即不是一次性、集中式完成的，�
  4. 随着字典操作不断执行，最终某个时间上，ht[0]的所有键值对都会被rehash至`ht[1]`,`rehashidx`设为-1，代表rehash完成。
  5. rehash过程中，字典会同时使用两个哈希表，如`ht[0]`没找到，会继续去`ht[1]`找。而添加一律会被保存在`ht[1]`。
 
-总结：`set msg HelloWorld`这个命令执行以后，redis会在`dict`中的两个`ht`中的`dictht`结构指针指向的`table`中加入一个`dictEntry`，这个`dictEntry`包含了`key-value`和`next`属性，key和value是redis的`SDS`简单动态字符串的抽象类。
+总结：`set msg HelloWorld`这个命令执行以后，redis会在`dict->ht->dictht->table`中加入一个`dictEntry`，entry的位置由`dict`内置的hash算法(比如MurmurHash2)与大小掩码作与运算得出，这个`dictEntry`包含了`key-value`和`next`属性，key和value是redis的`SDS`简单动态字符串的抽象类。
  
 ### 1.4 跳跃表
 跳跃表
